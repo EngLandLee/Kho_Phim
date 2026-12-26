@@ -1,0 +1,40 @@
+diff --git a/core/audio/tts_align.py b/core/audio/tts_align.py
+index abeed7f..46091ea 100755
+--- a/core/audio/tts_align.py
++++ b/core/audio/tts_align.py
+@@ -22,6 +22,8 @@ import wave
+ DEFAULT_VOICES = {
+     "en": "en-US-ChristopherNeural",
+     "en-female": "en-US-AriaNeural",
++    "vi": "vi-VN-NamMinhNeural",
++    "vi-female": "vi-VN-HoaiMyNeural",
+     "zh": "zh-CN-YunxiNeural",
+     "zh-female": "zh-CN-XiaoxiaoNeural",
+ }
+diff --git a/core/build-film.mjs b/core/build-film.mjs
+index ecc7694..0075b56 100755
+--- a/core/build-film.mjs
++++ b/core/build-film.mjs
+@@ -90,6 +90,8 @@ export async function buildCompleteFilm({
+             ...speech,
+             "--lang",
+             meta.lang || "en",
++            ...(meta.voice ? ["--voice", meta.voice] : []),
++            ...(meta.rate ? [`--rate=${meta.rate}`] : []),
+             "--out-wav",
+             voiceWav,
+             "--out-srt",
+diff --git a/core/runtime/stage.js b/core/runtime/stage.js
+index 936f4af..df3367b 100644
+--- a/core/runtime/stage.js
++++ b/core/runtime/stage.js
+@@ -37,6 +37,9 @@ export class ExplainerStage {
+       events: options.events || [],
+       bgm: options.bgm,
+       narration: options.narration,
++      lang: options.lang,
++      voice: options.voice,
++      rate: options.rate,
+       bg: options.bg || "#0B0F17",
+     };
+ 

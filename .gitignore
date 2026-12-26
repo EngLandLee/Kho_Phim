@@ -1,0 +1,17 @@
+# phim, clip và nhật ký của từng người dùng
+/films/
+/clips/
+# mã của người khác: cai-dat.sh tải từ nguồn gốc (nguon.txt)
+/templates/
+/engines/*
+!/engines/clipforge_chay.py
+/skills/
+/catalogs/
+# tạo lại được
+/previews/still/
+.venv/
+.cache/
+.omc/
+__pycache__/
+*.log
+.env*

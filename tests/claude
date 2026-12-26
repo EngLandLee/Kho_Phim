@@ -1,0 +1,14 @@
+#!/bin/bash
+P=$(cat); D=$(grep -oP 'Thư mục phim: \K[^ ]+(?=\. Mọi)' <<<"$P"); echo "$P" > $D/prompt.txt; echo "$@" > $D/args.txt; env > $D/env.txt
+echo '{"type":"assistant","message":{"content":[{"type":"text","text":"Đang viết kịch bản"},{"type":"tool_use","name":"Bash","input":{"description":"Render the film"}}]}}'
+grep -q FAIL <<<"$P" && { echo "hết hạn mức" >&2; exit 1; }
+grep -q LAU <<<"$P" && sleep 60
+if grep -q "^BƯỚC 1" <<<"$P"; then
+  ffmpeg -v error -y -f lavfi -i testsrc=d=1 -frames:v 1 $D/phac-1.jpg
+  T=$(grep -q "NGẮN HƠN" <<<"$P" && echo Short || echo "Blue Sea"); echo '{"title":"'$T'","idea":"Biển.","scenes":[{"secs":5,"say":"The sea is blue.","vi":"Biển xanh.","show":"Biển","img":"phac-1.jpg"},{"secs":"4","say":"Why?","vi":"Vì sao?","show":"Trời","img":"../../x.jpg"}]}' > $D/kich-ban.json
+  echo '{"type":"result","is_error":false,"result":"Kịch bản xong."}'; exit; fi
+if grep -q "^Thêm bản ngôn ngữ" <<<"$P"; then for f in $(grep -oP 'phim-[a-z]+(-doc)?\.(mp4|srt)' <<<"$P" | grep -v "phim-doc\|phim-ja"); do ffmpeg -v error -y -f lavfi -i testsrc=d=1 $D/$f 2>/dev/null || echo x > $D/$f; done
+  echo '{"type":"result","is_error":false,"result":"Đã thêm."}'; exit; fi
+grep -q HONG <<<"$P" && { echo "mất mạng" >&2; exit 1; }
+sleep 4; ffmpeg -v error -y -f lavfi -i testsrc=d=2 -f lavfi -i sine=d=2 -shortest $D/phim.mp4
+echo '{"type":"result","is_error":false,"result":"Phim thử đã xong."}'
