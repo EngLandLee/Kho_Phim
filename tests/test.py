@@ -1,7 +1,7 @@
 import sys,os,json,time,threading,urllib.request as U,urllib.error,http.client,tempfile,pathlib
 os.environ.update(KHO_PORT='8799',KHO_CLIP_PORT='8798',KHO_CLAUDE=os.path.dirname(os.path.abspath(__file__))+'/claude',CLAUDECODE='1')
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import kho
-real=kho.FILMS; tmp=pathlib.Path(tempfile.mkdtemp(prefix='_thu-',dir=real)); kho.FILMS=tmp
+real=kho.FILMS; real.mkdir(exist_ok=True); tmp=pathlib.Path(tempfile.mkdtemp(prefix='_thu-',dir=real)); kho.FILMS=tmp
 s=kho.ThreadingHTTPServer(('127.0.0.1',8799),kho.H);threading.Thread(target=s.serve_forever,daemon=True).start()
 def q(m,p,b=None,**h):
     c=http.client.HTTPConnection('127.0.0.1',8799);h={k.replace('_','-'):v for k,v in h.items()}
